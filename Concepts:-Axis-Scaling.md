@@ -9,7 +9,7 @@ For several years I thought the axes on the original SpaceOrb were scaled indivi
 > I believe both curves are nearly identical, but that should be historically accurate. The curve should look like this. Notice it goes linear for values 
 > greater than 1.0
 
-![SpaceOrb scaling curve](https://github.com/thingotron/orb9k_circuitpython/blob/master/orb_curve.png?raw=true)
+![SpaceOrb scaling curve](https://github.com/thingotron/orb9k_circuitpython/blob/master/doc/images/orb_curve.png?raw=true)
 
 What I've been doing *even more wrong* for many years:
 
