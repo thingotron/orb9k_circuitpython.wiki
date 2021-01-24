@@ -8,21 +8,20 @@ Look in the "basic joystick" program; at the bottom, you'll see the `main()` fun
 
 ```python
 def main():
+   supervisor.set_next_stack_limit(4096*3)
     pipeline = connect_pipeline([
         UARTSource(),
         Packetizer(Packet_lengths_spaceorb),
         PacketProcessor(Packet_processors_spaceorb),
         ChordingAdjustment(),
-        SensitivityAdjustment(lambda x: int(x**3 / 512**2))
+        SensitivityAdjustment(flatten)
         ])
-
+    print( pipeline[-1])
+    
     pipeline[2].attach(StdOutObserver("Processed Packet"))
     pipeline[3].attach(StdOutObserver("Adjusted Packet"))
-    pipeline[3].attach(MemObserver())
-    pipeline[3].attach(HidReporterObserver())
-
-    while True:
-        pipeline[0].tick()
+    pipeline[-1].attach(MemObserver())
+    pipeline[-1].attach(HidReporterObserver())
 ```
 
 As you can see, this sets up a pipeline of stages, and then continuously sets the start of the pipeline to "tick".  What does this do?
@@ -41,18 +40,27 @@ At each stage of the pipeline, you can attach "observers" of various types.  Her
 
 1. Stage 2 (they're labeled from 0, so this is the "PacketProcessor") has a `StdOutObserver` attached, which just prints its label ("Processed Packet") and then the message it got from the previous stage.  If you connect a terminal to the serial data port created by the Orbotron, you will see a lot of messages like `Processed Packet :  {'buttons': 9, 'axes': [23, 114, 1, 97, -2, 0]}`
 2. Stage 3 (`ChordingAdjustment`) has more observers attached: first is another `StdOutObserver` which puts out the message `Processed Packet :  {'buttons': 32, 'axes': [23, 114, 1, 97, -2, 0]}` showing you the adjusted packet has modified the `buttons` entry by enabling chording
-3. Stage 3 in this example also has a `MemObserver` so you can see how much memory has been used (for example `Mem: 4336`)
-4. Finally, stage 3 also has the all-important `HidReporterObserver`, which converts the incoming packet into the HID message that appears as the game controller!
+3. The last stage (-1 in Python means the last element in a sequence) in this example also has a `MemObserver` so you can see how much memory has been used (for example `Mem: 4336`)
+4. Finally, the last stage also has the all-important `HidReporterObserver`, which converts the incoming packet into the HID message that appears as the game controller!
 
 You may have noticed that the final stage (4, the `SensitivityAdjustment`) doesn't have any observers.  Try editing `code.py` on your spaceorb and changing the `HidReporterObserver` to attach to stage 4 instead.  You'll see the axes respond slightly differently!
 
 ## Don't want chording?
 
-If you don't want chording, try editing `code.py` and deleting the `ChordingAdjustment()` line or disabling it by "commenting it out" by adding a # character to the start.  Now the chording will be disabled--but because the pipeline is shorter, you'll either have to accept that the `HidReporterObserver` is now attaching to the last entry (the `SensitivityAdjustment`, which is now entry 3), OR change the `pipeline[3].attach` commands to `pipeline[2]`.
-
+If you don't want chording, try editing `code.py` and deleting the `ChordingAdjustment()` line or disabling it by "commenting it out" by adding a # character to the start.
 ## Sensitivity
 
-You can see that the `SensitivityObserver` accepts an argument--a function which transforms each axis, cubing it and dividing the result by the maximum squared.  This approximates the old sensitivity curve of the original spaceorb (instead of a linear curve).  But you can set whatever curve you want--try fiddling with it!
+You can see that the `SensitivityObserver` accepts an argument--a function which transforms each axis.  In this case, the function is "flatten", defined earlier in the source code:
+
+```
+def flatten(x):
+    power = 3
+    x = float(x)/512
+    x = (x**power)*512
+    return int(x)
+```
+
+Try setting "power" to different (positive and odd!) values.  The higher it is (up to about 15) the "flatter" the interior of the curve will be and the "steeper" the edges.
 
 ## Coming features
 
