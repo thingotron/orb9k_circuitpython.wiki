@@ -21,3 +21,9 @@ A modern-ish (2013) 6dof shooter in the spirit of Descent, I played through [Ret
 # Indirect Support #
 
 Unfortunately many modern games eschew the flexible (and admittedly complex) HID device support for more standardized gamepad support.  This is bad, because it's actually very hard for an open-source hardware product to be recognized as an XInput gamepad for various reasons I don't enjoy.  Your best option is probably something like [x360ce](https://www.x360ce.com/) on Windows, which allows you to map various things onto a virtual X-box gamepad.  I haven't tried this in a while, but it worked last time I did.  The feel isn't always right, but it's better than nothing!
+
+# Unknown Support #
+
+## NeonXSZ ##
+
+I can't remember if [NeonXSZ](https://store.steampowered.com/app/296010/NeonXSZ/) works; sorry!  Someone test it and let me know (and I'll try it again at some point)
