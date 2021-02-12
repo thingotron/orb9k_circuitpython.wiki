@@ -4,7 +4,7 @@ Please contribute or change as you see fit!
 
 ## Overload ##
 
-If you bought an Orbotron to relive its golden era, stop here and just go get the [OVerload](https://store.steampowered.com/app/448850/Overload/) demo on steam, play it, and then consider supporting the developers, who were some of the original developers of Descent.  It's a great remake, and (if you really want to lose your waffles) works both with the Orbotron and with VR.  Highly recommended.
+If you bought an Orbotron to relive its golden era, stop here and just go get the [Overload](https://store.steampowered.com/app/448850/Overload/) demo on steam, play it, and then consider supporting the developers, who were some of the original developers of Descent.  It's a great remake, and (if you really want to lose your waffles) works both with the Orbotron and with VR.  Highly recommended.
 
 ## Descent and Friends ##
 
