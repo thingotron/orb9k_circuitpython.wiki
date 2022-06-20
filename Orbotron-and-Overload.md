@@ -1,6 +1,6 @@
 From github discussion https://github.com/thingotron/orb9k_circuitpython/discussions/5:
 
-Solution for those looking for SpaceOrb 360 joystick mapping with Descent. With the help of @Yoshimitsu#8541 (Discord), who created an Autocad SpaceOrb360 wireframe diagram, I was able to get the following optimal joystick mapping to work with Descent.
+Solution for those looking for SpaceOrb 360 joystick mapping with Descent. With the help of @Yoshimitsu#8541 (Discord), who created an Autocad SpaceOrb360 wireframe diagram, I (Gamer85) was able to get the following optimal joystick mapping to work with Descent.
 Also see Yoshi's Youtube Channel, esp the video at
 [www.youtube.com/watch?v=voiENb-WXRU&t=18s](http://www.youtube.com/watch?v=voiENb-WXRU&t=18s)
 
