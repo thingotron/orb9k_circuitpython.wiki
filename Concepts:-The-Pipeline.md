@@ -35,7 +35,7 @@ As you can see, this sets up a pipeline of stages, and then continuously sets th
 ## Pipeline stages
 
 1. The SpaceOrb processing pipeline starts with a `UARTSource` stage, which pulls in characters one by one from the serial port
-2. These characters then go to a `Packetizer`, which assembles the characters into packets of communications
+2. These characters then go to a `Packetizer`, which assembles the characters into packets of communications using the SpaceOrb protocol (thanks to L.S., we have a copy of the spaceball packet documentation in the `doc` directory!)
 3. Those packets are then processed by a `PacketProcessor`, which has a number of sub-functions that take SpaceOrb packets and then send messages like "axis status" and "button press" to the next stage in the pipeline
 4. The next stage is a `ChordingAdjustment` which takes in the native SpaceOrb button presses (six buttons) and "maps" them to 16 virtual buttons
 6. The final stage is a `OriginalOrbSensitivityAdjustment` which adjusts the axes according to the sensitivity curve of the original spaceorb, as nearly as I can reconstruct it. 
